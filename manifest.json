@@ -1,0 +1,17 @@
+{
+  "name": "Ajakin — Undangan Date Lucu",
+  "short_name": "Ajakin",
+  "description": "Buat link ajakan dating interaktif yang bisa pilih tempat atau usul tempat sendiri lewat WhatsApp.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFF5F8",
+  "theme_color": "#FF4D79",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
