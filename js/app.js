@@ -14,9 +14,9 @@
 
   const DECLINE_TEASES = [
     'Eits, kok kepencet yang ini sih? 😜',
-    'Yakin nggak mau? Padahal udah aku pilihin yang enak loh 🥺',
-    'Tombolnya licin nih, coba pencet yang warna pink aja 💕',
-    'Masih dikejar juga 😭 Bentar lagi lho...'
+    'Yakin skip? Padahal pilihannya seru-seru loh 👀',
+    'Tombolnya lagi licin nih, coba klik yang biru aja 😄',
+    'Masih dikejar juga 😭 Bentar lagi deh...'
   ];
 
   const PROFILE_STORAGE_KEY = 'ajakin_creator_profile_v1';
@@ -97,7 +97,7 @@
         from: String(raw.f).slice(0, 40),
         to: raw.t ? String(raw.t).slice(0, 40) : '',
         wa: raw.w ? normalizeWaNumber(String(raw.w)) : '',
-        msg: raw.m ? String(raw.m).slice(0, 260) : 'Jalan bareng yuk!',
+        msg: raw.m ? String(raw.m).slice(0, 260) : 'Jalan santai yuk!',
         places: raw.p
           .filter((item) => Array.isArray(item) && item[0])
           .slice(0, 8)
@@ -125,7 +125,7 @@
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    const colors = ['#FF4D79', '#FF8A5B', '#FFB800', '#38BDF8', '#A855F7', '#22C55E'];
+    const colors = ['#4F46E5', '#0EA5E9', '#10B981', '#F59E0B', '#8B5CF6', '#38BDF8'];
     const particles = Array.from({ length: 65 }, () => ({
       x: Math.random() * canvas.width,
       y: -20 - Math.random() * 140,
@@ -315,7 +315,7 @@
       f: from,
       t: to || undefined,
       w: normalizeWaNumber(waRaw) || undefined,
-      m: msg || 'Jalan bareng yuk! Aku udah siapin beberapa tempat seru buat kita.',
+      m: msg || 'Jalan santai yuk! Aku udah siapin beberapa opsi tempat seru nih.',
       p: validPlaces.map((p) => (p.note ? [p.name, p.cat, p.note] : [p.name, p.cat])),
       s: state.slots.length ? state.slots : undefined,
       r: runaway ? 1 : 0
@@ -332,7 +332,7 @@
     if (!$('input-from').value.trim()) $('input-from').value = 'Rizci';
     if (!$('input-to').value.trim()) $('input-to').value = 'Kamu';
     if (!$('input-msg').value.trim()) {
-      $('input-msg').value = 'Weekend ini jalan bareng yuk? Pilih tempat yang paling kamu suka, atau usulin sendiri kalau kurang cocok!';
+      $('input-msg').value = 'Weekend ini keluar santai yuk? Pilih tempat yang paling oke menurut kamu, atau usulin sendiri kalau kurang cocok!';
     }
     state.places = [
       { name: 'Kopi Nalar Senopati', cat: 'coffee', note: 'Suasananya cozy buat ngobrol santai' },
@@ -342,7 +342,7 @@
     state.slots = ['Sabtu sore jam 16.00', 'Minggu siang jam 13.00'];
     renderBuilderPlaces();
     renderBuilderSlots();
-    showToast('Contoh ide date sudah diisi ✨');
+    showToast('Contoh ide tempat sudah diisi ✨');
   }
 
   // ==================== INVITE MODE ====================
@@ -379,7 +379,7 @@
     const declineBtn = $('btn-decline-invite');
     declineBtn.style.transform = '';
     declineBtn.classList.remove('btn-runaway-active');
-    declineBtn.textContent = 'Hmm, nggak dulu 🙈';
+    declineBtn.textContent = 'Hmm, skip dulu 😅';
   }
 
   function openInviteView(invite, isPreview = false) {
@@ -391,7 +391,7 @@
     document.querySelector('.invite-footer').classList.toggle('hidden', isPreview);
 
     const toDisplay = invite.to || 'Kamu';
-    document.title = `Undangan Date buat ${toDisplay} 💌`;
+    document.title = `Ajakan Jalan buat ${toDisplay} ✨`;
 
     $('invite-from-badge').textContent = `Dari ${invite.from} ✨`;
     $('invite-greeting').textContent = `Hai ${toDisplay}!`;
@@ -547,16 +547,16 @@
 
     if (state.declineAttempts >= 4) {
       btn.style.transform = '';
-      btn.textContent = 'Tetap nggak bisa nih 🥺';
+      btn.textContent = 'Beneran belum bisa dulu nih 🙏';
     }
   }
 
   function buildWhatsAppReplyText(choice) {
     const inv = state.activeInvite;
     const lines = [
-      `Hai ${inv.from}! 💕 Aku udah buka ajakan date dari kamu nih~`,
+      `Hai ${inv.from}! 🙌 Aku udah buka ajakan jalan dari kamu nih~`,
       '',
-      '✅ Aku mau ikut!'
+      '✅ Boleh, aku ikut!'
     ];
 
     if (choice.pickedPlaces.length > 0) {
@@ -706,7 +706,7 @@
       $('generated-url').value = url;
       $('result-card').classList.remove('hidden');
 
-      const shareMsg = `Hai${payload.t ? ' ' + payload.t : ''}! Aku bikin ajakan khusus buat kamu nih 💌 Buka di HP ya:\n${url}`;
+      const shareMsg = `Hai${payload.t ? ' ' + payload.t : ''}! Aku ada ajakan jalan santai nih ✨ Coba buka link ini di HP ya:\n${url}`;
       $('btn-share-wa').onclick = () => {
         window.open(`https://wa.me/?text=${encodeURIComponent(shareMsg)}`, '_blank', 'noopener,noreferrer');
       };
@@ -716,7 +716,7 @@
         nativeBtn.classList.remove('hidden');
         nativeBtn.onclick = () => {
           navigator.share({
-            title: `Ajakan dari ${payload.f} 💌`,
+            title: `Ajakan dari ${payload.f} ✨`,
             text: payload.m,
             url
           }).catch(() => {});
@@ -732,7 +732,7 @@
       if (!url) return;
       try {
         await navigator.clipboard.writeText(url);
-        showToast('Link disalin! Tinggal kirim ke dia 💕');
+        showToast('Link disalin! Tinggal kirim ke dia ✨');
       } catch (_) {
         $('generated-url').select();
         document.execCommand('copy');
@@ -752,7 +752,7 @@
 
     $('btn-back-to-edit').addEventListener('click', () => {
       $('preview-banner').classList.add('hidden');
-      document.title = 'Ajakin — Buat Undangan Date Lucu';
+      document.title = 'Ajakin — Buat Ajakan Jalan Santai';
       showView('builder');
     });
 
@@ -805,7 +805,7 @@
       if (window.location.search) {
         window.history.replaceState({}, '', window.location.pathname);
       }
-      document.title = 'Ajakin — Buat Undangan Date Lucu';
+      document.title = 'Ajakin — Buat Ajakan Jalan Santai';
       showView('builder');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
@@ -815,7 +815,7 @@
       if (invite) {
         openInviteView(invite, false);
       } else {
-        document.title = 'Ajakin — Buat Undangan Date Lucu';
+        document.title = 'Ajakin — Buat Ajakan Jalan Santai';
         showView('builder');
       }
     });

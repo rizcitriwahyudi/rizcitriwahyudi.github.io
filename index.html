@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FF4D79">
-  <meta name="description" content="Buat link ajakan dating lucu dan interaktif — si dia bisa pilih tempat rekomendasimu atau usulin tempat sendiri!">
-  <title>Ajakin — Buat Undangan Date Lucu</title>
+  <meta name="theme-color" content="#4F46E5">
+  <meta name="description" content="Buat link ajakan jalan santai yang interaktif — dia bisa pilih tempat rekomendasimu atau usulin tempat sendiri!">
+  <title>Ajakin — Buat Ajakan Jalan Santai</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,10 +32,10 @@
     <!-- ==================== VIEW 1: BUILDER (CREATE INVITE) ==================== -->
     <section id="view-builder" class="view">
       <header class="hero-header">
-        <div class="badge-pill">✨ 100% Gratis • Langsung via Link & WA</div>
-        <div class="mascot-bounce" aria-hidden="true">💌</div>
-        <h1>Ajakin Date Yuk!</h1>
-        <p class="subtitle">Susun opsi tempat & waktu kencanmu. Kalau dia kurang cocok, dia bisa usulin tempatnya sendiri!</p>
+        <div class="badge-pill">✨ Praktis & Santai • Langsung via Link & WA</div>
+        <div class="mascot-bounce" aria-hidden="true">🎟️</div>
+        <h1>Ajakin Jalan Yuk!</h1>
+        <p class="subtitle">Susun beberapa opsi tempat & waktu. Kalau dia kurang cocok, dia bisa usulin tempatnya sendiri!</p>
       </header>
 
       <form id="builder-form" class="card-stack" novalidate>
@@ -64,11 +64,11 @@
 
           <div class="field">
             <label for="input-msg">Kalimat Ajakan <span class="req">*</span></label>
-            <textarea id="input-msg" rows="2" maxlength="220" placeholder="Weekend ini jalan bareng yuk? Aku udah siapin beberapa tempat seru nih!" required></textarea>
+            <textarea id="input-msg" rows="2" maxlength="220" placeholder="Weekend ini jalan santai yuk? Pilih tempat yang paling oke menurut kamu!" required></textarea>
             <div class="quick-chips" aria-label="Contoh kalimat ajakan">
-              <button type="button" class="chip-btn msg-preset" data-msg="Weekend ini jalan bareng yuk? Pilih tempat yang paling kamu suka ya!">☕ Weekend ini yuk</button>
-              <button type="button" class="chip-btn msg-preset" data-msg="Lagi pengen ketemu nih! Yuk pilih tempat makan atau ngopi bareng aku~">🍜 Pengen ketemu</button>
-              <button type="button" class="chip-btn msg-preset" data-msg="Kamu sibuk nggak? Aku mau ngajak kamu keluar sebentar buat refreshing!">🎡 Ngajak refreshing</button>
+              <button type="button" class="chip-btn msg-preset" data-msg="Weekend ini keluar santai yuk? Pilih tempat yang paling oke menurut kamu!">☕ Weekend ini yuk</button>
+              <button type="button" class="chip-btn msg-preset" data-msg="Lagi pengen ngopi atau cari makan enak nih, yuk pilih tempat yang kamu suka!">🍜 Cari makan / ngopi</button>
+              <button type="button" class="chip-btn msg-preset" data-msg="Ada waktu luang nggak? Keluar sebentar buat refreshing yuk!">🎡 Ngajak refreshing</button>
             </div>
           </div>
         </div>
@@ -78,11 +78,11 @@
           <div class="card-title space-between">
             <div class="title-left">
               <span class="step-num">2</span>
-              <h2>Opsi Tempat Date</h2>
+              <h2>Opsi Tempat</h2>
             </div>
             <button type="button" id="btn-fill-sample" class="btn-text">Isi Contoh ✨</button>
           </div>
-          <p class="card-helper">Tambahkan 1–5 ide tempat. Nanti dia juga tetap punya opsi buat masukin tempatnya sendiri.</p>
+          <p class="card-helper">Tambahkan 1–6 ide tempat. Nanti dia juga tetap punya opsi buat masukin tempatnya sendiri.</p>
 
           <div id="places-builder-list" class="places-builder-list"></div>
 
@@ -111,8 +111,8 @@
             <input id="input-runaway" type="checkbox" checked>
             <span class="toggle-ui"></span>
             <span class="toggle-text">
-              <strong>Aktifkan tombol "Nggak Mau" yang kabur-kaburan 😜</strong>
-              <small>Biar ajakannya makin lucu saat dia coba nolak</small>
+              <strong>Aktifkan tombol "Skip dulu" yang kabur-kaburan 😜</strong>
+              <small>Biar ajakannya terasa santai & bercanda saat dibuka</small>
             </span>
           </label>
         </div>
@@ -145,10 +145,10 @@
       <div id="invite-step-ask" class="invite-stage">
         <div class="card ask-card">
           <div class="envelope-wrap" aria-hidden="true">
-            <div class="floating-hearts">
-              <span>💖</span><span>✨</span><span>🌸</span>
+            <div class="floating-accents">
+              <span>✨</span><span>☕</span><span>🎧</span>
             </div>
-            <div class="envelope-icon">💌</div>
+            <div class="envelope-icon">🎟️</div>
           </div>
 
           <div class="from-pill" id="invite-from-badge">Dari seseorang</div>
@@ -159,10 +159,10 @@
 
           <div id="ask-arena" class="ask-actions">
             <button type="button" id="btn-accept-invite" class="btn btn-primary btn-lg pulse-btn">
-              Mau dong! 😍
+              Boleh, lihat tempatnya! 🙌
             </button>
             <button type="button" id="btn-decline-invite" class="btn btn-ghost">
-              Hmm, nggak dulu 🙈
+              Hmm, skip dulu 😅
             </button>
           </div>
         </div>
@@ -183,7 +183,7 @@
           <button type="button" id="btn-toggle-custom-place" class="custom-toggle-head" aria-expanded="false">
             <span class="choice-emoji">💡</span>
             <span class="choice-meta">
-              <strong>Nggak cocok? Usulin tempat sendiri!</strong>
+              <strong>Kurang cocok? Usulin tempat sendiri!</strong>
               <small>Ketik tempat & makanan/aktivitas yang lagi kamu pengen</small>
             </span>
             <span class="check-circle" aria-hidden="true">✓</span>
@@ -212,13 +212,13 @@
 
           <div class="field note-field">
             <label for="input-reply-note">Pesan tambahan buat <span id="note-to-name">dia</span> <span class="hint-inline">(opsional)</span></label>
-            <input id="input-reply-note" type="text" maxlength="140" placeholder="Misal: Jemput jam 4 ya / ketemuan di sana aja!">
+            <input id="input-reply-note" type="text" maxlength="140" placeholder="Misal: Ketemuan di sana jam 4 ya!">
           </div>
         </div>
 
         <div class="sticky-bottom-bar">
           <button type="button" id="btn-confirm-choice" class="btn btn-primary btn-lg btn-full">
-            Kunci Pilihanku! 💖
+            Kunci Pilihanku! ✨
           </button>
         </div>
       </div>
@@ -226,8 +226,8 @@
       <!-- STEP C: CONFIRMED & SEND TO WHATSAPP -->
       <div id="invite-step-done" class="invite-stage hidden">
         <div class="card done-card">
-          <div class="done-icon" aria-hidden="true">🥳</div>
-          <h2>Yeay, Date Terjadwal!</h2>
+          <div class="done-icon" aria-hidden="true">🙌</div>
+          <h2>Sip, Jadwal Terkunci!</h2>
           <p class="subtitle">Tinggal kirim ringkasan ini ke <strong id="done-from-name">dia</strong> biar langsung fiks!</p>
 
           <div id="summary-box" class="summary-box"></div>
@@ -249,15 +249,15 @@
       <!-- Gentle Decline Screen (only if user insists on declining after runaway) -->
       <div id="invite-step-declined" class="invite-stage hidden">
         <div class="card done-card">
-          <div class="done-icon" aria-hidden="true">🫶</div>
-          <h2>Nggak apa-apa kok!</h2>
-          <p class="subtitle">Makasih udah buka undangannya. Kalau berubah pikiran atau mau ganti jadwal lain hari, kabarin aja ya!</p>
+          <div class="done-icon" aria-hidden="true">👋</div>
+          <h2>Santai aja, nggak masalah!</h2>
+          <p class="subtitle">Makasih udah buka linknya. Kalau nanti lagi luang atau mau ganti hari lain, kabarin aja ya!</p>
           <div class="done-actions">
             <a id="btn-decline-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-full">
-              💬 Bilang Baik-Baik di WhatsApp
+              💬 Kabarin di WhatsApp
             </a>
             <button type="button" id="btn-reconsider" class="btn btn-primary btn-full">
-              Hehe bercanda, aku mau lihat tempatnya! 😍
+              Hehe becanda, lihat tempatnya deh! 👀
             </button>
           </div>
         </div>

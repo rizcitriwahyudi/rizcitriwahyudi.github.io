@@ -1,11 +1,11 @@
 {
-  "name": "Ajakin — Undangan Date Lucu",
+  "name": "Ajakin — Ajakan Jalan Santai",
   "short_name": "Ajakin",
-  "description": "Buat link ajakan dating interaktif yang bisa pilih tempat atau usul tempat sendiri lewat WhatsApp.",
+  "description": "Buat link ajakan hangout atau jalan santai yang bisa pilih tempat sendiri atau usul tempat baru.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#FFF5F8",
-  "theme_color": "#FF4D79",
+  "background_color": "#F6F8FC",
+  "theme_color": "#4F46E5",
   "icons": [
     {
       "src": "favicon.svg",
