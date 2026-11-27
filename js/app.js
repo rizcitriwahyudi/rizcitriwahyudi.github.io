@@ -325,7 +325,7 @@
   function buildShareUrl(compactPayload) {
     const token = encodePayload(compactPayload);
     const base = window.location.href.split('#')[0].split('?')[0];
-    return `${base}#d=${token}`;
+    return `${base}?v=2#d=${token}`;
   }
 
   function fillSampleData() {
@@ -391,7 +391,7 @@
     document.querySelector('.invite-footer').classList.toggle('hidden', isPreview);
 
     const toDisplay = invite.to || 'Kamu';
-    document.title = `Ajakan Jalan buat ${toDisplay} ✨`;
+    document.title = 'Halooooo !';
 
     $('invite-from-badge').textContent = `Dari ${invite.from} ✨`;
     $('invite-greeting').textContent = `Hai ${toDisplay}!`;
@@ -752,7 +752,7 @@
 
     $('btn-back-to-edit').addEventListener('click', () => {
       $('preview-banner').classList.add('hidden');
-      document.title = 'Ajakin — Buat Ajakan Jalan Santai';
+      document.title = 'Halooooo !';
       showView('builder');
     });
 
@@ -805,7 +805,7 @@
       if (window.location.search) {
         window.history.replaceState({}, '', window.location.pathname);
       }
-      document.title = 'Ajakin — Buat Ajakan Jalan Santai';
+      document.title = 'Halooooo !';
       showView('builder');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
@@ -815,7 +815,7 @@
       if (invite) {
         openInviteView(invite, false);
       } else {
-        document.title = 'Ajakin — Buat Ajakan Jalan Santai';
+        document.title = 'Halooooo !';
         showView('builder');
       }
     });
